@@ -77,8 +77,7 @@ citrix-vdi-clipboard-bridge/
 │   ├── clj_policy.py     # read-only policy (must match the client copy)
 │   ├── run_agent.sh      # waits for the X session, then runs the agent
 │   └── clj-agent.service # systemd user unit
-├── agent-docs/
-│   └── AGENTS.md         # operating contract for AI agents
+├── AGENTS.md            # operating contract for AI agents
 ├── install-client.sh
 ├── install-vdi.sh
 └── README.md
@@ -127,6 +126,7 @@ systemctl --user restart clj-agent
 
 ```bash
 ~/clj/clj.sh 'kubectl --context <ctx> -n <ns> get pods'
+~/clj/clj.sh 'kubectl --context <ctx> -n <ns> logs --tail=10 pod/<pod>'
 ~/clj/clj.sh 'kubectl config get-contexts'
 ~/clj/clj.sh 'git clone <url> ~/workspace/<repo>'
 ```
@@ -167,6 +167,11 @@ in the agent.
 
 ## Limitations
 
+- Each job returns one reply after the command exits or the VDI agent reaches
+  its timeout. Streaming and watch commands such as `kubectl logs -f`,
+  `kubectl get --watch`, and `tail -f` are unsupported. For pod logs, use
+  `--tail=10` as shown above and omit `-f`. A client timeout ends the local
+  wait and sends no cancellation to the VDI.
 - The clipboard is a single shared resource, so only one bridge exchange can run
   at a time. Calls are serialized automatically with a mkdir-based lock, so two
   agents or two sessions can both use the bridge safely; they take turns (a

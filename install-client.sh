@@ -9,7 +9,7 @@ DEST="$HOME/clj"
 mkdir -p "$DEST" "$DEST/packs"
 cp "$SRC/client/clj.sh"        "$DEST/clj.sh"
 cp "$SRC/client/clj_policy.py" "$DEST/clj_policy.py"
-cp "$SRC/agent-docs/AGENTS.md" "$DEST/AGENTS.md"
+cp "$SRC/AGENTS.md" "$DEST/AGENTS.md"
 chmod +x "$DEST/clj.sh"
 
 # Claude Code: import the contract into the global memory (every session).

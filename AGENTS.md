@@ -28,6 +28,20 @@ Example:
 ~/clj/clj.sh 'kubectl --context <ctx> -n kube-system get pods -o wide'
 ```
 
+## Send commands that finish with one reply
+
+Send only finite commands that exit on their own. The VDI agent collects output
+and sends a single reply when the command exits or reaches its timeout. It
+cannot forward incremental output. Never send follow or watch commands through
+the bridge, including `kubectl logs -f`, `kubectl get --watch`, and `tail -f`.
+A client timeout ends the wait locally and sends no cancellation to the VDI.
+
+For pod logs, request a bounded snapshot with `--tail` and omit `-f`.
+
+```bash
+~/clj/clj.sh 'kubectl --context <ctx> -n <ns> logs --tail=10 pod/<pod>'
+```
+
 ## Check the session first
 
 The bridge works only while a Citrix/RDP session to the VDI is open, and only

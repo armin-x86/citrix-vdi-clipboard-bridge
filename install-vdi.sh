@@ -11,7 +11,7 @@ mkdir -p "$DEST" "$DEST/packs" "$HOME/clj_logs" "$HOME/workspace" \
 cp "$SRC/vdi/clj_agent.py"  "$DEST/clj_agent.py"
 cp "$SRC/vdi/clj_policy.py" "$DEST/clj_policy.py"
 cp "$SRC/vdi/run_agent.sh"  "$DEST/run_agent.sh"
-cp "$SRC/agent-docs/AGENTS.md" "$DEST/AGENTS.md"
+cp "$SRC/AGENTS.md" "$DEST/AGENTS.md"
 chmod +x "$DEST/run_agent.sh"
 cp "$SRC/vdi/clj-agent.service" "$HOME/.config/systemd/user/clj-agent.service"
 
