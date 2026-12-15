@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime state (created at install/run time, not part of the repo)
+clj_logs/
+packs/
+*.log
+
+# OS cruft
+.DS_Store
+Thumbs.db
